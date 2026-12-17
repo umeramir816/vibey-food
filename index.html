@@ -1,88 +1,891 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeritPath Pakistan — University Admission Predictor</title>
-<meta name="description" content="Explore university admission options across Pakistan using your marks, entry-test scores, and past merit data.">
-<style>
-:root{--navy:#12243a;--blue:#315ee8;--blue2:#eaf0ff;--teal:#0e9f8a;--ink:#172337;--muted:#68778d;--line:#e4eaf2;--bg:#f5f7fb;--white:#fff;--gold:#f4b740;--shadow:0 18px 48px rgba(23,42,75,.09)}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{max-width:1160px;margin:auto;padding:0 24px}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:20px;letter-spacing:-.6px;color:var(--navy)}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#315ee8,#0e9f8a);display:grid;place-items:center;color:white;font-size:18px}.brand small{display:block;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--muted);font-weight:700}.navright{display:flex;align-items:center;gap:12px}.pill{padding:8px 13px;border-radius:99px;background:#effaf7;color:#0a806f;font-size:12px;font-weight:800}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;transition:.2s}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px #315ee82a}.btn-primary:hover{transform:translateY(-1px);background:#234bd0}.btn-light{background:#eef2f8;color:var(--navy)}.hero{padding:58px 0 46px;background:radial-gradient(ellipse at 85% 10%,#dce8ff 0,transparent 35%),linear-gradient(120deg,#f8faff,#eef4ff 70%,#f7fbff);border-bottom:1px solid #e8edf7}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#315ee8;background:#e8efff;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:850;letter-spacing:.6px;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,58px);letter-spacing:-2.4px;line-height:1.06;color:var(--navy);margin:20px 0 17px}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);font-size:17px;max-width:590px;margin:0 0 25px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:25px;color:#596980;font-size:12px;font-weight:650}.trust span{display:flex;gap:7px;align-items:center}.hero-card{background:#fff;border:1px solid #e3eaf5;border-radius:24px;padding:24px;box-shadow:var(--shadow);transform:rotate(1deg)}.mini-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.mini-head strong{font-size:15px}.mini-head span{font-size:11px;color:var(--muted)}.score{padding:18px;border-radius:18px;background:linear-gradient(130deg,#eff4ff,#f3fbfa);display:flex;align-items:center;gap:17px}.score-ring{width:74px;height:74px;border-radius:50%;border:7px solid #315ee8;border-right-color:#d4e0ff;display:grid;place-items:center;font-size:20px;font-weight:850;color:var(--navy);background:white;flex-shrink:0}.score small{color:var(--muted);display:block}.score b{font-size:15px}.sample-list{margin-top:15px;display:grid;gap:10px}.sample-row{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:14px}.uni-icon{width:37px;height:37px;border-radius:11px;background:#eff3ff;display:grid;place-items:center;color:var(--blue);font-weight:900}.sample-row div:nth-child(2){flex:1}.sample-row b{font-size:13px;display:block}.sample-row small{font-size:11px;color:var(--muted)}.chance{font-size:11px;font-weight:850;padding:6px 8px;border-radius:99px;background:#e3f8ef;color:#087b56}.section{padding:45px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.section-head h2{font-size:27px;letter-spacing:-.8px;color:var(--navy);margin:0 0 5px}.section-head p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;display:flex;gap:14px;align-items:center}.stat-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#edf2ff;font-size:21px}.stat b{display:block;font-size:17px;color:var(--navy)}.stat small{color:var(--muted)}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.how{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.num{width:35px;height:35px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;border-radius:11px;font-weight:900}.how h3{margin:15px 0 6px;font-size:16px}.how p{color:var(--muted);font-size:14px;margin:0}.foot{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.modal-backdrop{position:fixed;inset:0;background:#0c1c32a8;z-index:30;display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px)}.modal{background:#fff;width:min(470px,100%);border-radius:23px;padding:29px;box-shadow:0 30px 80px #0003;position:relative}.close{position:absolute;right:17px;top:14px;border:0;background:#f0f3f8;border-radius:9px;width:32px;height:32px;font-size:20px;color:var(--muted)}.modal h2{font-size:26px;letter-spacing:-.7px;margin:13px 0 5px;color:var(--navy)}.modal p{font-size:13px;color:var(--muted);margin:0 0 20px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:12px;font-weight:800;color:#34445c}.field input,.field select{width:100%;border:1px solid #dce4ef;border-radius:11px;padding:12px 13px;background:#fbfcfe;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315ee81c}.full{width:100%}.switchline{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}.textbtn{background:none;border:0;color:var(--blue);font-weight:800}.note{background:#fff7e5;border:1px solid #f8e1a6;color:#7d5a0b;padding:11px 12px;border-radius:11px;font-size:12px;margin:12px 0}.app-shell{padding:36px 0 55px}.welcome{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:25px}.welcome h1{font-size:34px;letter-spacing:-1px;margin:0;color:var(--navy)}.welcome p{margin:5px 0;color:var(--muted)}.dashboard-grid{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 7px 25px #18345408}.panel h2{margin:0 0 5px;font-size:20px;color:var(--navy)}.panel .sub{font-size:13px;color:var(--muted);margin:0 0 21px}.field small{color:var(--muted);font-size:11px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.results-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.results-top h2{margin:0}.results-top select{border:1px solid var(--line);padding:9px;border-radius:10px;background:#fff}.empty{border:1px dashed #cdd7e6;border-radius:16px;text-align:center;padding:45px 20px;color:var(--muted)}.empty .big{font-size:35px}.empty h3{color:var(--navy);margin:9px 0}.empty p{font-size:13px;max-width:370px;margin:0 auto 17px}.results-list{display:grid;gap:13px}.result-card{border:1px solid var(--line);border-radius:16px;padding:17px}.result-head{display:flex;align-items:start;gap:12px}.result-head .uni-icon{flex-shrink:0}.result-main{flex:1}.result-main h3{font-size:15px;margin:1px 0 3px}.result-main p{font-size:12px;color:var(--muted);margin:0}.tag{font-size:10px;font-weight:900;padding:6px 8px;border-radius:99px;white-space:nowrap}.likely{background:#e4f8ef;color:#087b56}.borderline{background:#fff3d9;color:#8a5b00}.reach{background:#ffe8e8;color:#a82c35}.result-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.meta{background:#f7f9fc;border-radius:10px;padding:10px}.meta small{display:block;color:var(--muted);font-size:10px}.meta b{font-size:13px}.result-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:13px;padding-top:12px;border-top:1px solid #edf0f5;font-size:11px;color:var(--muted)}.result-foot a{color:var(--blue);font-weight:800;text-decoration:none}.disclaimer{font-size:11px;color:var(--muted);margin-top:17px;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172337;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;z-index:50;box-shadow:var(--shadow)}
-@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-card{max-width:500px;transform:none}.dashboard-grid{grid-template-columns:1fr}.stats,.how-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.welcome{flex-direction:column}.hero{padding-top:40px}}
-@media(max-width:520px){.wrap{padding:0 16px}.topbar{height:66px}.brand{font-size:17px}.pill{display:none}.hero h1{letter-spacing:-1.6px}.hero p{font-size:15px}.hero-card{padding:17px}.section{padding:32px 0}.form-row{grid-template-columns:1fr}.panel{padding:17px}.result-meta{grid-template-columns:1fr 1fr}.result-meta .meta:last-child{grid-column:span 2}.results-top{align-items:start;flex-direction:column}}
-
-.ad-slot{border:1px dashed #b8c5d8;background:#f8faff;border-radius:14px;min-height:92px;padding:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#7a8799;margin:22px auto;max-width:100%;font-size:12px}.ad-slot strong{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#8b98aa}.ad-slot span{margin-top:4px}.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:23px;display:flex;flex-direction:column;gap:12px}.price-card.featured{border:2px solid var(--blue);box-shadow:0 14px 35px #315ee81a}.price-card h3{margin:0;color:var(--navy)}.price{font-size:29px;font-weight:900;color:var(--navy);letter-spacing:-1px}.price small{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}.price-card ul{padding-left:19px;margin:0;color:var(--muted);font-size:13px;display:grid;gap:8px;flex:1}.section-tint{background:#f0f4fb}.ad-dashboard{margin:18px 0}.premium-banner{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 19px;border:1px solid #d7e1ff;background:linear-gradient(110deg,#f1f5ff,#f4fffc);border-radius:16px;margin:0 0 20px}.premium-banner h3{margin:0 0 4px;font-size:16px;color:var(--navy)}.premium-banner p{margin:0;font-size:12px;color:var(--muted)}.premium-features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.premium-feature{background:#f7f9fd;border-radius:12px;padding:12px;font-size:12px;color:#40516a}.premium-feature b{display:block;color:var(--navy);margin-bottom:3px}@media(max-width:850px){.pricing-grid{grid-template-columns:1fr}.premium-banner{align-items:flex-start;flex-direction:column}.premium-features{grid-template-columns:1fr}}
-
-
-/* Subtle polish: gentle motion, smoother hover states, and accessible reduced-motion support */
-html{scroll-behavior:smooth}
-body{animation:pageFade .45s ease-out both}
-.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.logo{box-shadow:0 7px 18px #315ee82b;transition:transform .25s ease,box-shadow .25s ease}
-.brand:hover .logo{transform:rotate(-5deg) scale(1.04);box-shadow:0 10px 23px #315ee83d}
-.btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary:hover{box-shadow:0 12px 24px #315ee83b}
-.hero h1{animation:riseIn .65s .05s both}
-.hero p,.hero-actions,.trust{animation:riseIn .65s .14s both}
-.hero-card{animation:cardFloat .7s ease-out both;transition:transform .3s ease,box-shadow .3s ease}
-.hero-card:hover{transform:translateY(-4px) rotate(0deg);box-shadow:0 24px 58px rgba(23,42,75,.13)}
-.stat,.how,.price-card,.panel,.result-card,.sample-row{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.stat:hover,.how:hover,.price-card:hover,.result-card:hover,.sample-row:hover{transform:translateY(-3px);border-color:#cbd8fb;box-shadow:0 12px 28px rgba(23,42,75,.075)}
-.price-card.featured{position:relative;overflow:hidden}
-.price-card.featured:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--blue),var(--teal))}
-.eyebrow{transition:background .2s ease,transform .2s ease}
-.eyebrow:hover{transform:translateY(-1px);background:#dfe8ff}
-.field input,.field select{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
-.field input:focus,.field select:focus{background:#fff}
-.score-ring{animation:ringIn .8s .2s ease-out both}
-.ad-slot{transition:border-color .2s ease,background .2s ease}
-.ad-slot:hover{border-color:#9badd0;background:#f3f7ff}
-.modal{animation:modalIn .22s ease-out both}
-.toast{animation:toastIn .22s ease-out both}
-@keyframes pageFade{from{opacity:0}to{opacity:1}}
-@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes cardFloat{from{opacity:0;transform:translateY(12px) rotate(1deg)}to{opacity:1;transform:translateY(0) rotate(1deg)}}
-@keyframes ringIn{from{opacity:.4;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibey Food | Bold Flavors, Delivered Hot</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        panda: {
+                            black: '#0a0a0a',
+                            charcoal: '#121212',
+                            card: '#181818',
+                            border: '#262626',
+                            red: '#E11D48',
+                            crimson: '#DC2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .red-glow {
+            box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.5);
+        }
+        .card-hover {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(225, 29, 72, 0.65);
+            box-shadow: 0 18px 36px -12px rgba(225, 29, 72, 0.22);
+        }
+        .card-hover:hover img {
+            transform: scale(1.06);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E11D48;
+        }
+    </style>
 </head>
-<body>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#" style="text-decoration:none"><span class="logo">M</span><span>MeritPath<small>PAKISTAN</small></span></a><div class="navright"><span class="pill">✦ Built for your next step</span><button id="navLogin" class="btn btn-light">Log in</button><button id="navSignup" class="btn btn-primary">Create account</button><button id="logoutBtn" class="btn btn-light hidden">Log out</button></div></div></header>
-<main id="landing">
-<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">🎓 Your future, made clearer</span><h1>Find your university fit.<br><span>Know your options.</span></h1><p>Enter your marks and entry-test scores to explore universities across Pakistan where your merit may be competitive — using past merit data and admission criteria.</p><div class="hero-actions"><button class="btn btn-primary" id="heroStart">Check my chances&nbsp; →</button><button class="btn btn-light" id="howBtn">How it works</button></div><div class="trust"><span>✓ Pakistan-wide discovery</span><span>✓ Merit history</span><span>✓ Clear estimates</span></div></div><div class="hero-card"><div class="mini-head"><strong>Your admission snapshot</strong><span>Illustrative preview</span></div><div class="score"><div class="score-ring">82%</div><div><small>Example aggregate</small><b>More options to explore</b><small>Based on each program's own formula</small></div></div><div class="sample-list"><div class="sample-row"><div class="uni-icon">PU</div><div><b>Punjab University</b><small>Computing · Lahore</small></div><span class="chance">Competitive</span></div><div class="sample-row"><div class="uni-icon">UET</div><div><b>UET Lahore</b><small>Engineering · Lahore</small></div><span class="chance" style="background:#fff3d9;color:#8a5b00">Borderline</span></div><div class="sample-row"><div class="uni-icon">C</div><div><b>COMSATS</b><small>Computing · Multiple campuses</small></div><span class="chance">Explore</span></div></div><div style="font-size:10px;color:var(--muted);margin-top:13px">Preview only — these are not real student results or live merit data.</div></div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div><h2>One place. More possibilities.</h2><p>Make your shortlist with information that is easier to understand.</p></div></div><div class="stats"><div class="stat"><div class="stat-icon">🗺️</div><div><b>Across Pakistan</b><small>Explore cities and campuses</small></div></div><div class="stat"><div class="stat-icon">📊</div><div><b>Merit made simple</b><small>See aggregate and past cutoffs</small></div></div><div class="stat"><div class="stat-icon">🧭</div><div><b>Backup choices</b><small>Discover realistic alternatives</small></div></div></div></div></section>
-<section class="section" id="how"><div class="wrap"><div class="section-head"><div><h2>Three simple steps</h2><p>No complicated calculations — we guide you through it.</p></div></div><div class="how-grid"><article class="how"><div class="num">01</div><h3>Create your account</h3><p>Sign in before saving your profile and checking personalized matches.</p></article><article class="how"><div class="num">02</div><h3>Add marks and tests</h3><p>Enter matric, intermediate, and any relevant entry-test scores.</p></article><article class="how"><div class="num">03</div><h3>Explore your options</h3><p>Compare program requirements, previous merit, and estimated competitiveness.</p></article></div></div></section>
-<section class="section"><div class="wrap"><div class="ad-slot" aria-label="Advertisement placement preview"><strong>Advertisement</strong><span>Ad space preview · Ads are not active until an ad network approves the live website.</span></div></div></section>
-<section class="section section-tint" id="plans"><div class="wrap"><div class="section-head"><div><h2>Free to start. More help when you need it.</h2><p>Basic merit checking stays free. Premium tools are optional.</p></div></div><div class="pricing-grid"><article class="price-card"><span class="eyebrow">START HERE</span><h3>Free Merit Check</h3><div class="price">Rs 0 <small>/ always</small></div><ul><li>Enter matric and intermediate marks</li><li>Explore university options</li><li>View available past closing merit</li><li>Basic shortlist and eligibility notes</li></ul><button class="btn btn-light" onclick="openAuth('signup')">Create free account</button></article><article class="price-card featured"><span class="eyebrow">OPTIONAL UPGRADE</span><h3>Premium Report</h3><div class="price">Price to be set <small>/ report</small></div><ul><li>Detailed university comparison</li><li>Personalized backup shortlist</li><li>Downloadable report</li><li>Admission deadline checklist</li></ul><button class="btn btn-primary" onclick="showPremiumInfo()">Explore premium</button></article><article class="price-card"><span class="eyebrow">COMING LATER</span><h3>Test Prep Pack</h3><div class="price">Coming soon</div><ul><li>Entry-test practice questions</li><li>Timed mock tests</li><li>Explanations and progress review</li><li>Program-specific preparation</li></ul><button class="btn btn-light" onclick="showPremiumInfo()">Notify me later</button></article></div><p class="disclaimer">Premium prices and paid checkout are not active in this prototype. We will confirm prices, refunds, and payment processing before accepting any payments.</p></div></section>
-</main>
-<main id="dashboard" class="hidden"><div class="wrap app-shell"><div class="welcome"><div><span class="eyebrow">YOUR PERSONAL DASHBOARD</span><h1 id="welcomeTitle">Let's find your options.</h1><p>Enter your marks once, then explore programs across Pakistan.</p></div><span class="pill">🔒 Account session active</span></div><div class="premium-banner"><div><h3>✨ Need a more detailed plan?</h3><p>Premium reports are optional. Your basic merit checker stays free.</p><div class="premium-features"><div class="premium-feature"><b>Compare</b>Program-by-program view</div><div class="premium-feature"><b>Plan</b>Backup university shortlist</div><div class="premium-feature"><b>Prepare</b>Application checklist</div></div></div><button class="btn btn-primary" type="button" onclick="showPremiumInfo()">See premium options</button></div><div class="ad-slot ad-dashboard" aria-label="Advertisement placement preview"><strong>Advertisement</strong><span>Reserved ad space · no ads are being served in this prototype.</span></div><div class="dashboard-grid"><section class="panel"><h2>Student profile</h2><p class="sub">Fields marked * are required. Scores are used to calculate estimates.</p><form id="predictForm"><div class="field"><label for="board">Education board *</label><select id="board" required><option value="">Choose your board</option><option>BISE Lahore</option><option>BISE Karachi</option><option>BISE Rawalpindi</option><option>BISE Faisalabad</option><option>BISE Multan</option><option>BISE Peshawar</option><option>BISE Quetta</option><option>FBISE Islamabad</option><option>Other / A-Level equivalence</option></select></div><div class="form-row"><div class="field"><label for="matric">Matric obtained *</label><input id="matric" type="number" min="0" placeholder="e.g. 950" required></div><div class="field"><label for="matricTotal">Matric total *</label><input id="matricTotal" type="number" min="1" placeholder="e.g. 1100" required></div></div><div class="form-row"><div class="field"><label for="inter">Intermediate obtained *</label><input id="inter" type="number" min="0" placeholder="e.g. 1000" required></div><div class="field"><label for="interTotal">Intermediate total *</label><input id="interTotal" type="number" min="1" placeholder="e.g. 1200" required></div></div><div class="field"><label for="group">Intermediate group *</label><select id="group" required><option value="">Choose group</option><option>Pre-Engineering</option><option>Pre-Medical</option><option>ICS / Computer Science</option><option>FA / Humanities</option><option>ICOM / Commerce</option><option>A-Level / Equivalent</option></select></div><div class="field"><label for="field">Preferred study field *</label><select id="field" required><option value="">Choose field</option><option value="Computing">Computer Science / IT</option><option value="Engineering">Engineering</option><option value="Medical">Medical / Health Sciences</option><option value="Business">Business / Management</option><option value="Social Sciences">Social Sciences / Humanities</option><option value="All fields">Show all eligible fields</option></select></div><div class="field"><label for="testType">Entry test (if taken)</label><select id="testType"><option value="None">Not taken / Not sure yet</option><option>ECAT</option><option>NET</option><option>NAT</option><option>MDCAT</option><option>University-specific test</option><option>Other</option></select></div><div class="field"><label for="testScore">Entry test score (%)</label><input id="testScore" type="number" min="0" max="100" placeholder="Leave blank if not taken"><small>Enter a percentage from 0 to 100 for this prototype.</small></div><div class="field"><label for="province">Preferred region</label><select id="province"><option>All Pakistan</option><option>Punjab</option><option>Sindh</option><option>Khyber Pakhtunkhwa</option><option>Balochistan</option><option>Islamabad / Federal</option><option>Azad Jammu & Kashmir</option><option>Gilgit-Baltistan</option></select></div><div class="field"><label for="budget">Fee preference</label><select id="budget"><option>Any fee range</option><option>Public / lower fee preferred</option><option>Private universities included</option></select></div><div class="note">Important: this first prototype uses illustrative sample cutoffs to demonstrate the experience. It does not yet contain a verified, complete live database for every Pakistani university.</div><button class="btn btn-primary full" type="submit">Find my university options&nbsp; →</button></form></section><section class="panel"><div class="results-top"><div><h2>University matches</h2><p class="sub" style="margin:4px 0 0">Your results will appear here.</p></div><select id="sortResults" aria-label="Sort results"><option value="match">Best match</option><option value="name">University name</option></select></div><div id="results"><div class="empty"><div class="big">🎯</div><h3>Your next step starts here</h3><p>Complete your profile and select “Find my university options” to see a sample results dashboard.</p><button class="btn btn-light" id="fillDemo">Try example marks</button></div></div><div class="disclaimer">MeritPath provides estimates, not admission guarantees. Closing merits can change by year, campus, program, seat category, eligibility rules, and test requirements. Always verify details with the official university admission portal.</div></section></div></div></main>
-<footer class="foot"><div class="wrap foot-inner"><span>© 2026 MeritPath Pakistan · A student-first concept</span><span>Estimates are guidance, not admission guarantees.</span><span><a href="#plans" style="color:inherit">Plans</a> · <a href="#privacy-note" style="color:inherit">Privacy</a></span></div><div id="privacy-note" class="wrap" style="padding-top:12px">Prototype privacy note: do not enter real passwords or sensitive personal information. Production launch requires a complete privacy policy and secure account system.</div></footer>
-<div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle"><section class="modal"><button class="close" id="closeModal" aria-label="Close">×</button><span class="eyebrow">🎓 WELCOME TO MERITPATH</span><h2 id="authTitle">Create your account</h2><p id="authSub">Make an account to check and save your university options.</p><form id="authForm"><div id="nameField" class="field"><label for="fullName">Full name</label><input id="fullName" placeholder="Your name" autocomplete="name"></div><div class="field"><label for="email">Email address *</label><input id="email" type="email" placeholder="you@example.com" required autocomplete="email"></div><div class="field"><label for="password">Password *</label><input id="password" type="password" placeholder="At least 6 characters" minlength="6" required autocomplete="current-password"></div><div id="authError" style="font-size:12px;color:#b42332;margin:0 0 12px" aria-live="polite"></div><button id="authSubmit" class="btn btn-primary full" type="submit">Create account</button></form><div class="note">Prototype notice: this demo stores a session only in this browser tab. Do not use a real password. A production website needs secure server-side authentication.</div><div class="switchline"><span id="switchText">Already have an account?</span> <button id="switchAuth" class="textbtn" type="button">Log in</button></div></section></div><div id="toast" class="toast hidden" role="status"></div>
-<script>
-const $=id=>document.getElementById(id);let authMode='signup',currentUser=null,lastResults=[];
-function showPremiumInfo(){toast('Premium is a design preview only. Secure payments and paid reports are not connected yet.')}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2800)}
-function openAuth(mode='signup'){authMode=mode;$('authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';$('authSub').textContent=mode==='signup'?'Make an account to check and save your university options.':'Log in to continue to your admission dashboard.';$('authSubmit').textContent=mode==='signup'?'Create account':'Log in';$('nameField').classList.toggle('hidden',mode==='login');$('switchText').textContent=mode==='signup'?'Already have an account?':"Don't have an account?";$('switchAuth').textContent=mode==='signup'?'Log in':'Create account';$('authError').textContent='';$('authModal').classList.remove('hidden');setTimeout(()=>$('email').focus(),50)}
-function enterApp(name,email){currentUser={name,email};$('landing').classList.add('hidden');$('dashboard').classList.remove('hidden');$('navLogin').classList.add('hidden');$('navSignup').classList.add('hidden');$('logoutBtn').classList.remove('hidden');$('welcomeTitle').textContent=`Let's find your options, ${name.split(' ')[0]}.`;$('authModal').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})}
-$('navLogin').onclick=()=>openAuth('login');$('navSignup').onclick=()=>openAuth('signup');$('heroStart').onclick=()=>openAuth('signup');$('howBtn').onclick=()=>$('how').scrollIntoView({behavior:'smooth'});$('closeModal').onclick=()=>$('authModal').classList.add('hidden');$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').classList.add('hidden')});$('switchAuth').onclick=()=>openAuth(authMode==='signup'?'login':'signup');$('logoutBtn').onclick=()=>{currentUser=null;lastResults=[];$('dashboard').classList.add('hidden');$('landing').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('navLogin').classList.remove('hidden');$('navSignup').classList.remove('hidden');$('results').innerHTML='<div class="empty"><div class="big">🎯</div><h3>Your next step starts here</h3><p>Log in to explore a sample results dashboard.</p></div>';window.scrollTo({top:0,behavior:'smooth'})};
-$('authForm').addEventListener('submit',e=>{e.preventDefault();const email=$('email').value.trim(),pass=$('password').value;if(pass.length<6){$('authError').textContent='Please use at least 6 characters for this demo.';return}if(authMode==='signup'&&!$('fullName').value.trim()){$('authError').textContent='Please enter your name.';return}const name=authMode==='signup'?$('fullName').value.trim():(email.split('@')[0]||'Student').replace(/[._-]/g,' ');enterApp(name,email);toast('Demo session started. No account was created on a server.')});
-function validMarks(){const m=+$('matric').value,mt=+$('matricTotal').value,i=+$('inter').value,it=+$('interTotal').value;if(![m,mt,i,it].every(Number.isFinite)||mt<=0||it<=0||m<0||i<0||m>mt||i>it){toast('Please check your obtained marks and total marks.');return false}return true}
-const demoPrograms=[
-{u:'University of the Punjab',short:'PU',city:'Lahore, Punjab',program:'BS Computer Science',field:'Computing',cutoff:84,formula:'Program formula varies',province:'Punjab',type:'Public',source:'Official merit data must be verified'},
-{u:'University of Lahore',short:'UOL',city:'Lahore, Punjab',program:'BS Computer Science',field:'Computing',cutoff:70,formula:'Check current criteria',province:'Punjab',type:'Private',source:'Official merit data must be verified'},
-{u:'University of Central Punjab',short:'UCP',city:'Lahore, Punjab',program:'BS Computer Science',field:'Computing',cutoff:72,formula:'Check current criteria',province:'Punjab',type:'Private',source:'Official merit data must be verified'},
-{u:'UET Lahore',short:'UET',city:'Lahore, Punjab',program:'Engineering (sample program)',field:'Engineering',cutoff:78,formula:'Entry test may be required',province:'Punjab',type:'Public',source:'Official merit data must be verified'},
-{u:'COMSATS University',short:'C',city:'Multiple campuses',program:'BS Computer Science',field:'Computing',cutoff:80,formula:'Campus-specific criteria',province:'Punjab',type:'Public',source:'Official merit data must be verified'},
-{u:'NUST',short:'N',city:'Islamabad',program:'Computing (sample program)',field:'Computing',cutoff:86,formula:'NET carries major weight',province:'Islamabad / Federal',type:'Public',source:'Official merit data must be verified'},
-{u:'University of Karachi',short:'KU',city:'Karachi, Sindh',program:'BS (sample program)',field:'Social Sciences',cutoff:68,formula:'Department-specific criteria',province:'Sindh',type:'Public',source:'Official merit data must be verified'},
-{u:'University of Peshawar',short:'UoP',city:'Peshawar, KP',program:'BS (sample program)',field:'Social Sciences',cutoff:65,formula:'Department-specific criteria',province:'Khyber Pakhtunkhwa',type:'Public',source:'Official merit data must be verified'},
-{u:'Bahria University',short:'BU',city:'Islamabad / Karachi / Lahore',program:'Business (sample program)',field:'Business',cutoff:67,formula:'Campus-specific criteria',province:'Islamabad / Federal',type:'Public',source:'Official merit data must be verified'},
-{u:'Dow University of Health Sciences',short:'DUHS',city:'Karachi, Sindh',program:'Health Sciences (sample program)',field:'Medical',cutoff:88,formula:'MDCAT and eligibility may apply',province:'Sindh',type:'Public',source:'Official merit data must be verified'}];
-function predict(e){e.preventDefault();if(!validMarks())return;const m=+$('matric').value/(+$('matricTotal').value)*100,i=+$('inter').value/(+$('interTotal').value)*100,t=$('testScore').value===''?null:+$('testScore').value;if(t!==null&&(t<0||t>100)){toast('Test score must be between 0 and 100.');return}const field=$('field').value,province=$('province').value,budget=$('budget').value;let rows=demoPrograms.filter(p=>(field==='All fields'||p.field===field)&&(province==='All Pakistan'||p.province===province)&&(budget==='Any fee range'||budget==='Private universities included'||p.type==='Public')).map(p=>{let aggregate;if(p.u==='NUST'&&t!==null&&$('testType').value==='NET')aggregate=.1*m+.15*i+.75*t;else if(p.u==='UET Lahore'&&t!==null&&$('testType').value==='ECAT')aggregate=.7*i+.3*t;else aggregate=.25*m+.75*i;let gap=aggregate-p.cutoff;let status=gap>=3?'Competitive':gap>=-3?'Borderline':'Reach';return {...p,aggregate,gap,status}}).sort((a,b)=>b.gap-a.gap);lastResults=rows;renderResults(rows)}
-function renderResults(rows){const sort=$('sortResults').value;if(sort==='name')rows=[...rows].sort((a,b)=>a.u.localeCompare(b.u));if(!rows.length){$('results').innerHTML='<div class="empty"><div class="big">🔎</div><h3>No sample matches for these filters</h3><p>Try “All Pakistan” or “Show all eligible fields”. The full version will use a larger verified program database.</p></div>';return}$('results').innerHTML=`<div style="font-size:12px;color:var(--muted);margin:0 0 12px">${rows.length} illustrative matches · sorted by estimated gap</div><div class="results-list">${rows.map(r=>{const cls=r.status==='Competitive'?'likely':r.status==='Borderline'?'borderline':'reach';const label=r.status==='Competitive'?'More competitive':r.status==='Borderline'?'Borderline':'Reach option';return `<article class="result-card"><div class="result-head"><div class="uni-icon">${r.short}</div><div class="result-main"><h3>${r.u}</h3><p>${r.program} · ${r.city}</p></div><span class="tag ${cls}">${label}</span></div><div class="result-meta"><div class="meta"><small>Example aggregate</small><b>${r.aggregate.toFixed(1)}%</b></div><div class="meta"><small>Illustrative cutoff</small><b>${r.cutoff.toFixed(1)}%</b></div><div class="meta"><small>Gap to sample cutoff</small><b>${r.gap>=0?'+':''}${r.gap.toFixed(1)}%</b></div></div><div class="result-foot"><span>${r.formula}</span><span>Sample only · <a href="https://www.hec.gov.pk/" target="_blank" rel="noopener">Verify official criteria ↗</a></span></div></article>`}).join('')}</div><div class="note" style="margin-top:14px">These results are a UI demo only. Sample cutoffs and aggregate formulas are not verified for the selected program. Do not use them to make an admission decision.</div>`}
-$('predictForm').addEventListener('submit',predict);$('sortResults').addEventListener('change',()=>renderResults(lastResults));$('fillDemo').onclick=()=>{$('board').value='BISE Lahore';$('matric').value=950;$('matricTotal').value=1100;$('inter').value=1000;$('interTotal').value=1200;$('group').value='ICS / Computer Science';$('field').value='Computing';$('testType').value='NET';$('testScore').value=75;$('province').value='All Pakistan';toast('Example marks filled in. Click Find my university options.')};
-</script>
-</body></html>
+<body class="bg-panda-black text-white antialiased selection:bg-panda-red selection:text-white">
+
+    <!-- 1) Sticky Top Navbar with Logo, Search Bar, and Cart Button -->
+    <header class="sticky top-0 z-40 w-full bg-panda-black/90 backdrop-blur-md border-b border-panda-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-4 h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-panda-red to-panda-crimson flex items-center justify-center shadow-lg shadow-panda-red/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-utensils text-white text-base"></i>
+                    </div>
+                    <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">
+                        Vibey <span class="text-panda-red">Food</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                        <input
+                            id="search-input-desktop"
+                            type="text"
+                            placeholder="Search pizza, shawarma, fries, deals..."
+                            class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-panda-charcoal border border-panda-border text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-panda-red focus:ring-1 focus:ring-panda-red transition-all"
+                        />
+                    </div>
+                </div>
+
+                <!-- Right Actions: Cart -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <button id="open-cart-btn" class="relative flex items-center gap-2.5 bg-panda-charcoal hover:bg-neutral-800 border border-panda-border hover:border-panda-red/60 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-bag-shopping text-panda-red text-base"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold bg-panda-red text-white rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-3.5">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                    <input
+                        id="search-input-mobile"
+                        type="text"
+                        placeholder="Search pizza, shawarma, fries, deals..."
+                        class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-panda-charcoal border border-panda-border text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-panda-red transition-all"
+                    />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2) Hero Banner with Real Food Photography -->
+    <section id="home" class="relative overflow-hidden bg-panda-black border-b border-panda-border">
+        <!-- Background Photo & Dark Gradient Overlay -->
+        <div class="absolute inset-0">
+            <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=80"
+                alt="Freshly baked hot pizza"
+                onerror="this.src='https://placehold.co/1800x900/121212/E11D48?text=Vibey+Food'"
+                class="w-full h-full object-cover object-center opacity-45"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/85 to-[#0a0a0a]/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="max-w-2xl space-y-6">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-panda-black/70 border border-panda-red/40 backdrop-blur-sm text-xs sm:text-sm font-semibold text-neutral-200">
+                    <span class="w-2 h-2 rounded-full bg-panda-red animate-pulse"></span>
+                    Delivering Hot Across Lahore • 30–40 Mins
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08]">
+                    Hot, Fresh & <span class="text-panda-red">Irresistible</span> Food Delivered.
+                </h1>
+
+                <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+                    Order hand-tossed cheesy pizzas, smoky charcoal shawarmas, loaded masala fries, and unbeatable value combos straight from Vibey Food.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                    <a href="#menu" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-panda-red to-panda-crimson hover:opacity-95 text-white font-bold text-base red-glow transition-all active:scale-95">
+                        Order Now <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <button id="hero-deals-btn" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-panda-charcoal/90 hover:bg-neutral-800 border border-panda-border text-white font-semibold text-base backdrop-blur-sm transition-all">
+                        <i class="fa-solid fa-fire text-panda-red"></i> Explore Deals
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-6 pt-4 text-sm text-neutral-300">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-star text-panda-red"></i>
+                        <span><strong class="text-white">4.9/5</strong> Rating</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-motorcycle text-panda-red"></i>
+                        <span><strong class="text-white">Rs. 150</strong> Flat Delivery</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-clock text-panda-red"></i>
+                        <span>Open till <strong class="text-white">3:00 AM</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) Interactive Menu Section -->
+    <section id="menu" class="py-16 sm:py-20 bg-panda-charcoal/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-panda-red text-xs font-extrabold uppercase tracking-widest">Vibey Food Menu</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-1">Order Your Favorites</h2>
+                </div>
+                <p id="results-count" class="text-sm text-neutral-400 font-medium">Showing 14 items</p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="category-tabs" class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Menu Categories">
+                <button type="button" data-category="All" class="category-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 bg-panda-red text-white shadow-lg shadow-panda-red/30">
+                    All
+                </button>
+                <button type="button" data-category="Pizza" class="category-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 bg-panda-card text-neutral-300 border border-panda-border hover:border-panda-red/60 hover:text-white">
+                    Pizza
+                </button>
+                <button type="button" data-category="Shawarma" class="category-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 bg-panda-card text-neutral-300 border border-panda-border hover:border-panda-red/60 hover:text-white">
+                    Shawarma
+                </button>
+                <button type="button" data-category="Fries" class="category-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 bg-panda-card text-neutral-300 border border-panda-border hover:border-panda-red/60 hover:text-white">
+                    Fries
+                </button>
+                <button type="button" data-category="Deals" class="category-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 bg-panda-card text-neutral-300 border border-panda-border hover:border-panda-red/60 hover:text-white">
+                    Deals
+                </button>
+            </div>
+
+            <!-- Menu Cards Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden py-16 text-center space-y-3">
+                <div class="w-16 h-16 rounded-2xl bg-panda-card border border-panda-border flex items-center justify-center mx-auto text-neutral-500 text-2xl">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">No items found</h3>
+                <p class="text-sm text-neutral-400">Try searching for pizza, shawarma, fries, or clear your filter.</p>
+                <button id="reset-filters-btn" class="mt-2 px-5 py-2.5 rounded-xl bg-panda-red hover:bg-panda-crimson text-white text-sm font-bold transition-colors">
+                    Show All Items
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) Footer -->
+    <footer class="bg-panda-black border-t border-panda-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-panda-red flex items-center justify-center">
+                    <i class="fa-solid fa-utensils text-white text-sm"></i>
+                </div>
+                <span class="font-display text-lg font-extrabold">Vibey <span class="text-panda-red">Food</span></span>
+            </div>
+            <p class="text-xs text-neutral-500">© 2026 Vibey Food • Lahore, Pakistan • Hotline: +92 300 1234567</p>
+            <div class="flex items-center gap-4 text-neutral-400 text-sm">
+                <a href="#home" class="hover:text-panda-red transition-colors">Home</a>
+                <a href="#menu" class="hover:text-panda-red transition-colors">Menu</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Cart Bar (shows when cart has items) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+        <button id="floating-cart-btn" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-gradient-to-r from-panda-red to-panda-crimson text-white font-bold shadow-2xl red-glow active:scale-[0.98] transition-transform">
+            <div class="flex items-center gap-2.5">
+                <span id="floating-cart-count" class="w-6 h-6 rounded-full bg-white text-panda-red text-xs font-extrabold flex items-center justify-center">0</span>
+                <span class="text-sm">View Cart</span>
+            </div>
+            <span id="floating-cart-total" class="text-sm font-extrabold">Rs. 0</span>
+        </button>
+    </div>
+
+    <!-- 5) Slide-Out Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-panda-charcoal border-l border-panda-border z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between px-6 py-5 border-b border-panda-border">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-panda-red text-lg"></i>
+                <h3 class="font-display text-lg font-extrabold">Your Cart</h3>
+            </div>
+            <button id="close-cart-btn" class="w-9 h-9 rounded-lg bg-panda-card hover:bg-neutral-800 border border-panda-border text-neutral-300 hover:text-white flex items-center justify-center transition-colors" aria-label="Close Cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Drawer Totals & Checkout CTA -->
+        <div class="p-6 border-t border-panda-border bg-panda-black/70 space-y-4">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-neutral-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="text-white font-semibold">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-neutral-400">
+                    <span>Delivery Fee</span>
+                    <span id="cart-delivery" class="text-white font-semibold">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold pt-2.5 border-t border-panda-border">
+                    <span>Grand Total</span>
+                    <span id="cart-total" class="text-panda-red">Rs. 0</span>
+                </div>
+            </div>
+
+            <button id="proceed-checkout-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-panda-red to-panda-crimson hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-base red-glow transition-all active:scale-95">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- 6) Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-panda-charcoal border border-panda-border rounded-3xl max-w-lg w-full my-8 overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-5 border-b border-panda-border bg-panda-black/40">
+                <div>
+                    <h3 class="font-display text-xl font-extrabold">Checkout Details</h3>
+                    <p class="text-xs text-neutral-400 mt-0.5">Complete your order for fast delivery</p>
+                </div>
+                <button id="close-checkout-btn" class="w-9 h-9 rounded-lg bg-panda-card hover:bg-neutral-800 border border-panda-border text-neutral-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Full Name *</label>
+                        <input id="cust-name" type="text" required placeholder="e.g. Umer Khan" class="w-full px-4 py-3 rounded-xl bg-panda-black border border-panda-border text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-panda-red" />
+                    </div>
+                    <div>
+                        <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Phone Number *</label>
+                        <input id="cust-phone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full px-4 py-3 rounded-xl bg-panda-black border border-panda-border text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-panda-red" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="cust-address" class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Delivery Address *</label>
+                    <input id="cust-address" type="text" required placeholder="House #, Street, Area (e.g. Mughalpura, Lahore)" class="w-full px-4 py-3 rounded-xl bg-panda-black border border-panda-border text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-panda-red" />
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">Payment Method *</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Cash on Delivery" checked class="peer sr-only" />
+                            <div class="px-3 py-3 rounded-xl bg-panda-black border border-panda-border peer-checked:border-panda-red peer-checked:bg-panda-red/10 text-center text-xs font-bold transition-all">
+                                <i class="fa-solid fa-money-bill-wave block text-sm mb-1 text-panda-red"></i>
+                                COD
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="JazzCash" class="peer sr-only" />
+                            <div class="px-3 py-3 rounded-xl bg-panda-black border border-panda-border peer-checked:border-panda-red peer-checked:bg-panda-red/10 text-center text-xs font-bold transition-all">
+                                <i class="fa-solid fa-mobile-screen-button block text-sm mb-1 text-panda-red"></i>
+                                JazzCash
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Easypaisa" class="peer sr-only" />
+                            <div class="px-3 py-3 rounded-xl bg-panda-black border border-panda-border peer-checked:border-panda-red peer-checked:bg-panda-red/10 text-center text-xs font-bold transition-all">
+                                <i class="fa-solid fa-wallet block text-sm mb-1 text-panda-red"></i>
+                                Easypaisa
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="cust-notes" class="block text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Order Notes (Optional)</label>
+                    <textarea id="cust-notes" rows="2" placeholder="e.g. Extra garlic sauce, less spicy, ring the bell..." class="w-full px-4 py-3 rounded-xl bg-panda-black border border-panda-border text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-panda-red resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between py-3 px-4 rounded-xl bg-panda-black border border-panda-border text-sm">
+                    <span class="text-neutral-400 font-medium">Total Payable</span>
+                    <span id="checkout-payable" class="text-lg font-extrabold text-panda-red">Rs. 0</span>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-panda-red to-panda-crimson hover:opacity-95 text-white font-bold text-base red-glow transition-all active:scale-95">
+                    Confirm & Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7) Order Confirmation Receipt Modal -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-panda-charcoal border border-panda-border rounded-3xl max-w-md w-full p-7 text-center shadow-2xl space-y-5">
+            <div class="w-16 h-16 rounded-full bg-panda-red/15 text-panda-red flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-panda-red/15 text-panda-red text-xs font-extrabold tracking-wider uppercase mb-2" id="receipt-order-id">#VF-8492</span>
+                <h3 class="font-display text-2xl font-extrabold">Order Confirmed!</h3>
+                <p class="text-sm text-neutral-400 mt-1">Your food is being freshly prepared at Vibey Food.</p>
+            </div>
+
+            <div class="bg-panda-black border border-panda-border rounded-2xl p-4 text-left space-y-2.5 text-sm">
+                <div class="flex justify-between gap-2">
+                    <span class="text-neutral-400">Customer</span>
+                    <span id="receipt-name" class="text-white font-semibold text-right">-</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-neutral-400">Est. Delivery</span>
+                    <span class="text-emerald-400 font-bold">30–40 mins</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-neutral-400">Payment</span>
+                    <span id="receipt-payment" class="text-white font-semibold">-</span>
+                </div>
+                <div class="flex justify-between gap-2 pt-2.5 border-t border-panda-border">
+                    <span class="text-neutral-300 font-bold">Total Paid</span>
+                    <span id="receipt-total" class="text-panda-red font-extrabold">Rs. 0</span>
+                </div>
+            </div>
+
+            <button id="close-modal-btn" class="w-full py-3.5 rounded-xl bg-panda-red hover:bg-panda-crimson text-white font-bold text-sm transition-colors">
+                Back to Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-panda-card border border-panda-red/60 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2.5 whitespace-nowrap">
+        <i class="fa-solid fa-check text-panda-red"></i>
+        <span id="toast-message">Added to cart</span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // --- High-Resolution Unsplash Food Photography Menu Data ---
+            const menuItems = [
+                // PIZZA
+                {
+                    id: 1,
+                    name: 'Chicken Tikka Pizza',
+                    category: 'Pizza',
+                    price: 1450,
+                    badge: 'Popular',
+                    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+                    description: 'Smoky chicken tikka chunks, red onions, jalapeños, and melted mozzarella on signature red sauce.'
+                },
+                {
+                    id: 2,
+                    name: 'Crown Crust Pizza',
+                    category: 'Pizza',
+                    price: 1850,
+                    badge: 'Best Seller',
+                    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+                    description: 'Cheese-stuffed crown crust loaded with spiced grilled chicken, olives, and creamy sauce.'
+                },
+                {
+                    id: 3,
+                    name: 'Fajita Sicilian Pizza',
+                    category: 'Pizza',
+                    price: 1550,
+                    badge: null,
+                    image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+                    description: 'Zesty fajita chicken, bell peppers, onions, and Italian herbs baked to golden perfection.'
+                },
+                {
+                    id: 4,
+                    name: 'Pepperoni Feast',
+                    category: 'Pizza',
+                    price: 1750,
+                    badge: 'Hot',
+                    image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80',
+                    description: 'Double layer of crispy pepperoni slices over rich tomato sauce and bubbling mozzarella.'
+                },
+                // SHAWARMA
+                {
+                    id: 5,
+                    name: 'Zinger Shawarma',
+                    category: 'Shawarma',
+                    price: 480,
+                    badge: 'Popular',
+                    image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80',
+                    description: 'Crunchy golden zinger chicken wrapped in warm pita with garlic mayo, lettuce, and pickles.'
+                },
+                {
+                    id: 6,
+                    name: 'Chicken Cheese Shawarma',
+                    category: 'Shawarma',
+                    price: 380,
+                    badge: null,
+                    image: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80',
+                    description: 'Juicy grilled shawarma chicken layered with melted cheddar cheese and fiery red sauce.'
+                },
+                {
+                    id: 7,
+                    name: 'Platter Shawarma',
+                    category: 'Shawarma',
+                    price: 750,
+                    badge: 'Chef Special',
+                    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+                    description: 'Generous spiced chicken served with toasted pita wedges, crispy fries, pickles, and garlic dip.'
+                },
+                {
+                    id: 8,
+                    name: 'Arabic BBQ Shawarma',
+                    category: 'Shawarma',
+                    price: 520,
+                    badge: null,
+                    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+                    description: 'Charcoal-smoked Arabic BBQ strips rolled with creamy tahini sauce and fresh pickled veggies.'
+                },
+                // FRIES
+                {
+                    id: 9,
+                    name: 'Loaded Cheese Fries',
+                    category: 'Fries',
+                    price: 590,
+                    badge: 'Best Seller',
+                    image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80',
+                    description: 'Crispy fries smothered in warm cheddar cheese sauce, chicken chunks, and sliced jalapeños.'
+                },
+                {
+                    id: 10,
+                    name: 'Masala Crispy Fries',
+                    category: 'Fries',
+                    price: 320,
+                    badge: null,
+                    image: 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80',
+                    description: 'Golden hand-cut fries tossed in our bold, tangy signature masala seasoning.'
+                },
+                {
+                    id: 11,
+                    name: 'Garlic Mayo Fries',
+                    category: 'Fries',
+                    price: 380,
+                    badge: null,
+                    image: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80',
+                    description: 'Freshly fried potato strips topped generously with creamy house-made garlic mayo.'
+                },
+                {
+                    id: 12,
+                    name: 'Peri Peri Fries',
+                    category: 'Fries',
+                    price: 420,
+                    badge: 'Spicy',
+                    image: 'https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80',
+                    description: 'Fiery peri peri dusted crispy fries served hot with cooling herb dip.'
+                },
+                // DEALS
+                {
+                    id: 13,
+                    name: 'Student Combo',
+                    category: 'Deals',
+                    price: 799,
+                    badge: 'Save Rs. 200',
+                    image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80',
+                    description: '1 Zinger Shawarma + Regular Crispy Fries + 1 Chilled Soft Drink.'
+                },
+                {
+                    id: 14,
+                    name: 'Panda Family Deal',
+                    category: 'Deals',
+                    price: 2899,
+                    badge: 'Super Saver',
+                    image: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=800&q=80',
+                    description: '2 Large Signature Pizzas of your choice + 1.5L Chilled Soft Drink.'
+                }
+            ];
+
+            const DELIVERY_FEE = 150;
+            const FALLBACK_IMG = 'https://placehold.co/800x600/181818/E11D48?text=Vibey+Food';
+
+            let activeCategory = 'All';
+            let searchQuery = '';
+            let cart = [];
+
+            // --- DOM References ---
+            const menuGrid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const searchDesktop = document.getElementById('search-input-desktop');
+            const searchMobile = document.getElementById('search-input-mobile');
+
+            const cartDrawer = document.getElementById('cart-drawer');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartCountBadge = document.getElementById('cart-count-badge');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartDelivery = document.getElementById('cart-delivery');
+            const cartTotal = document.getElementById('cart-total');
+            const proceedCheckoutBtn = document.getElementById('proceed-checkout-btn');
+
+            const floatingCartBar = document.getElementById('floating-cart-bar');
+            const floatingCartCount = document.getElementById('floating-cart-count');
+            const floatingCartTotal = document.getElementById('floating-cart-total');
+
+            const checkoutModal = document.getElementById('checkout-modal');
+            const checkoutForm = document.getElementById('checkout-form');
+            const checkoutPayable = document.getElementById('checkout-payable');
+
+            const orderModal = document.getElementById('order-modal');
+            const receiptOrderId = document.getElementById('receipt-order-id');
+            const receiptName = document.getElementById('receipt-name');
+            const receiptPayment = document.getElementById('receipt-payment');
+            const receiptTotal = document.getElementById('receipt-total');
+
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimer;
+
+            // --- Helpers ---
+            function formatPKR(amount) {
+                return 'Rs. ' + amount.toLocaleString('en-PK');
+            }
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 2200);
+            }
+
+            // --- Update Active Category Tab Visuals ---
+            function updateTabStyles() {
+                categoryTabs.forEach(btn => {
+                    const isActive = btn.dataset.category === activeCategory;
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    if (isActive) {
+                        btn.className = 'category-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 bg-panda-red text-white shadow-lg shadow-panda-red/30';
+                    } else {
+                        btn.className = 'category-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 bg-panda-card text-neutral-300 border border-panda-border hover:border-panda-red/60 hover:text-white';
+                    }
+                });
+            }
+
+            // --- Render Filtered Menu Grid ---
+            function renderMenu() {
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = menuItems.filter(item => {
+                    const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+                    const matchesSearch = item.name.toLowerCase().includes(q) ||
+                                          item.description.toLowerCase().includes(q) ||
+                                          item.category.toLowerCase().includes(q);
+                    return matchesCategory && matchesSearch;
+                });
+
+                resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+                if (filtered.length === 0) {
+                    menuGrid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                menuGrid.innerHTML = filtered.map(item => `
+                    <article class="card-hover flex flex-col bg-panda-card border border-panda-border rounded-2xl overflow-hidden">
+                        <div class="relative aspect-[4/3] w-full bg-panda-charcoal overflow-hidden">
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+                                class="w-full h-full object-cover transition-transform duration-500"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                            ${item.badge ? `<span class="absolute top-3 left-3 bg-panda-red text-white text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">${item.badge}</span>` : ''}
+                            <span class="absolute bottom-3 left-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-sm text-neutral-200 border border-white/10">${item.category}</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <h3 class="font-display text-lg font-extrabold leading-snug text-white">${item.name}</h3>
+                                <p class="text-xs text-neutral-400 leading-relaxed line-clamp-2">${item.description}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-panda-border/70">
+                                <span class="text-lg font-extrabold text-white">${formatPKR(item.price)}</span>
+                                <button
+                                    type="button"
+                                    data-add-id="${item.id}"
+                                    class="add-to-cart-btn inline-flex items-center gap-1.5 bg-panda-red hover:bg-panda-crimson text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md shadow-panda-red/20 transition-all active:scale-95"
+                                >
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            // --- Cart Logic ---
+            function addToCart(itemId) {
+                const item = menuItems.find(i => i.id === itemId);
+                if (!item) return;
+
+                const existing = cart.find(c => c.id === itemId);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ ...item, qty: 1 });
+                }
+                renderCart();
+                showToast(`${item.name} added to cart`);
+            }
+
+            function changeQty(itemId, delta) {
+                const entry = cart.find(c => c.id === itemId);
+                if (!entry) return;
+                entry.qty += delta;
+                if (entry.qty <= 0) {
+                    cart = cart.filter(c => c.id !== itemId);
+                }
+                renderCart();
+            }
+
+            function removeItem(itemId) {
+                cart = cart.filter(c => c.id !== itemId);
+                renderCart();
+            }
+
+            function renderCart() {
+                const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+                const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+                const delivery = cart.length > 0 ? DELIVERY_FEE : 0;
+                const total = subtotal + delivery;
+
+                cartCountBadge.textContent = totalQty;
+                cartSubtotal.textContent = formatPKR(subtotal);
+                cartDelivery.textContent = formatPKR(delivery);
+                cartTotal.textContent = formatPKR(total);
+                checkoutPayable.textContent = formatPKR(total);
+                proceedCheckoutBtn.disabled = cart.length === 0;
+
+                // Floating Mobile Bar
+                if (totalQty > 0) {
+                    floatingCartBar.classList.remove('hidden');
+                    floatingCartCount.textContent = totalQty;
+                    floatingCartTotal.textContent = formatPKR(total);
+                } else {
+                    floatingCartBar.classList.add('hidden');
+                }
+
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                            <div class="w-16 h-16 rounded-2xl bg-panda-card border border-panda-border flex items-center justify-center text-2xl text-neutral-500">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <p class="text-base font-bold text-neutral-300">Your cart is empty</p>
+                            <p class="text-xs text-neutral-500 max-w-[220px]">Browse our menu and add your favorite pizza, shawarma, or fries.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-panda-card border border-panda-border">
+                        <img
+                            src="${item.image}"
+                            alt="${item.name}"
+                            onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+                            class="w-16 h-16 rounded-xl object-cover shrink-0 border border-panda-border"
+                        />
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                            <p class="text-xs text-panda-red font-extrabold mt-0.5">${formatPKR(item.price * item.qty)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button type="button" data-qty-id="${item.id}" data-delta="-1" class="qty-btn w-7 h-7 rounded-lg bg-panda-black hover:bg-neutral-800 border border-panda-border text-xs font-bold flex items-center justify-center transition-colors">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                <button type="button" data-qty-id="${item.id}" data-delta="1" class="qty-btn w-7 h-7 rounded-lg bg-panda-black hover:bg-neutral-800 border border-panda-border text-xs font-bold flex items-center justify-center transition-colors">+</button>
+                            </div>
+                        </div>
+                        <button type="button" data-remove-id="${item.id}" class="remove-btn p-2 text-neutral-500 hover:text-panda-red transition-colors" aria-label="Remove item">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // --- Drawer Open/Close ---
+            function openCart() {
+                cartOverlay.classList.remove('hidden');
+                cartDrawer.classList.remove('translate-x-full');
+            }
+            function closeCart() {
+                cartOverlay.classList.add('hidden');
+                cartDrawer.classList.add('translate-x-full');
+            }
+
+            // --- Event Listeners (Reliable, Zero Inline Scope Issues) ---
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    activeCategory = tab.dataset.category;
+                    updateTabStyles();
+                    renderMenu();
+                });
+            });
+
+            document.getElementById('hero-deals-btn').addEventListener('click', () => {
+                activeCategory = 'Deals';
+                updateTabStyles();
+                renderMenu();
+                document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('reset-filters-btn').addEventListener('click', () => {
+                activeCategory = 'All';
+                searchQuery = '';
+                searchDesktop.value = '';
+                searchMobile.value = '';
+                updateTabStyles();
+                renderMenu();
+            });
+
+            function handleSearch(value) {
+                searchQuery = value;
+                if (searchDesktop.value !== value) searchDesktop.value = value;
+                if (searchMobile.value !== value) searchMobile.value = value;
+                renderMenu();
+            }
+
+            searchDesktop.addEventListener('input', e => handleSearch(e.target.value));
+            searchMobile.addEventListener('input', e => handleSearch(e.target.value));
+
+            // Event delegation for Menu Grid Add buttons
+            menuGrid.addEventListener('click', e => {
+                const btn = e.target.closest('.add-to-cart-btn');
+                if (!btn) return;
+                const id = Number(btn.dataset.addId);
+                addToCart(id);
+                openCart();
+            });
+
+            // Event delegation for Cart Drawer qty/remove buttons
+            cartItemsContainer.addEventListener('click', e => {
+                const qtyBtn = e.target.closest('.qty-btn');
+                if (qtyBtn) {
+                    changeQty(Number(qtyBtn.dataset.qtyId), Number(qtyBtn.dataset.delta));
+                    return;
+                }
+                const removeBtn = e.target.closest('.remove-btn');
+                if (removeBtn) {
+                    removeItem(Number(removeBtn.dataset.removeId));
+                }
+            });
+
+            document.getElementById('open-cart-btn').addEventListener('click', openCart);
+            document.getElementById('floating-cart-btn').addEventListener('click', openCart);
+            document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+
+            // Checkout Modal Flow
+            proceedCheckoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) return;
+                closeCart();
+                checkoutModal.classList.remove('hidden');
+                checkoutModal.classList.add('flex');
+            });
+
+            document.getElementById('close-checkout-btn').addEventListener('click', () => {
+                checkoutModal.classList.add('hidden');
+                checkoutModal.classList.remove('flex');
+            });
+
+            checkoutForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const name = document.getElementById('cust-name').value.trim();
+                const payment = checkoutForm.querySelector('input[name="payment"]:checked').value;
+                const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+                const total = subtotal + DELIVERY_FEE;
+                const orderNum = 'VF-' + Math.floor(1000 + Math.random() * 9000);
+
+                receiptOrderId.textContent = '#' + orderNum;
+                receiptName.textContent = name;
+                receiptPayment.textContent = payment;
+                receiptTotal.textContent = formatPKR(total);
+
+                checkoutModal.classList.add('hidden');
+                checkoutModal.classList.remove('flex');
+                orderModal.classList.remove('hidden');
+                orderModal.classList.add('flex');
+
+                // Reset cart & form
+                cart = [];
+                checkoutForm.reset();
+                renderCart();
+            });
+
+            document.getElementById('close-modal-btn').addEventListener('click', () => {
+                orderModal.classList.add('hidden');
+                orderModal.classList.remove('flex');
+            });
+
+            // --- Initial Render ---
+            updateTabStyles();
+            renderMenu();
+            renderCart();
+        })();
+    </script>
+</body>
+</html>
